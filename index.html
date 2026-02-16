@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Good Luck, Balqees! ✨</title>
+    <style>
+        body {
+            background-color: #fff5f8;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            margin: 0;
+            font-family: 'Comic Sans MS', 'Chalkboard SE', sans-serif;
+            overflow: hidden;
+        }
+
+        .container {
+            position: relative;
+            text-align: center;
+        }
+
+        .card {
+            background: white;
+            padding: 40px;
+            border-radius: 40px;
+            box-shadow: 0 15px 35px rgba(255, 105, 180, 0.2);
+            border: 5px solid #ffdae9;
+            max-width: 400px;
+            z-index: 10;
+        }
+
+        h1 {
+            color: #ff69b4;
+            font-size: 2.2rem;
+            margin-bottom: 5px;
+        }
+
+        .name-highlight {
+            color: #ff1493;
+            text-shadow: 2px 2px #ffe4e1;
+        }
+
+        p {
+            color: #777;
+            font-size: 1.1rem;
+            line-height: 1.5;
+        }
+
+        .btn {
+            background-color: #ff69b4;
+            color: white;
+            border: none;
+            padding: 12px 25px;
+            border-radius: 25px;
+            font-size: 1rem;
+            cursor: pointer;
+            transition: transform 0.2s, background-color 0.2s;
+            margin-top: 20px;
+            box-shadow: 0 4px 10px rgba(255, 105, 180, 0.3);
+        }
+
+        .btn:hover {
+            transform: scale(1.1);
+            background-color: #ff1493;
+        }
+
+        .hidden-msg {
+            display: none;
+            color: #ff69b4;
+            font-weight: bold;
+            margin-top: 15px;
+            animation: fadeIn 1s;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+
+        .floating-emoji {
+            position: absolute;
+            font-size: 25px;
+            animation: drift 4s infinite linear;
+            opacity: 0.7;
+            pointer-events: none;
+        }
+
+        @keyframes drift {
+            0% { transform: translateY(0) rotate(0deg); opacity: 0; }
+            20% { opacity: 0.7; }
+            100% { transform: translateY(-100vh) rotate(360deg); opacity: 0; }
+        }
+    </style>
+</head>
+<body>
+
+    <audio id="goodLuckSong">
+        <source src="v12044gd0000d2gf817og65t45bdsv60.mp3" type="audio/mpeg">
+    </audio>
+
+    <div class="container">
+        <div class="card">
+            <div style="font-size: 50px;">🌟</div>
+            <h1>Good Luck, <span class="name-highlight">Balqees!</span></h1>
+            <p>I know exams are stressful, but you are smarter than any question on that paper!</p>
+            <p>Stop taking energy drink it have high caffeine level. Take a deep breath. You're going to do amazing things tomorrow. ✨</p>
+            
+            <button class="btn" onclick="showLove()">Click for a Hug! 🤗</button>
+            <div id="extra-msg" class="hidden-msg">
+                You've got this, Balqees! <br> I'm rooting for you! 💖🍓🍰
+            </div>
+        </div>
+    </div>
+
+    <script>
+        function showLove() {
+            // Play the song
+            const song = document.getElementById('goodLuckSong');
+            song.play();
+
+            // Show hidden message
+            document.getElementById('extra-msg').style.display = 'block';
+            
+            // Explosion of hearts/emojis
+            for(let i=0; i<20; i++) {
+                setTimeout(createEmoji, i * 100);
+            }
+        }
+
+        function createEmoji() {
+            const emojis = ['💖', '✨', '🌸', '🎀', '🧸', '☁️', '⭐'];
+            const emoji = document.createElement('div');
+            emoji.className = 'floating-emoji';
+            emoji.innerText = emojis[Math.floor(Math.random() * emojis.length)];
+            emoji.style.left = Math.random() * 100 + 'vw';
+            emoji.style.top = '100vh';
+            emoji.style.animationDuration = (Math.
+            random() * 2 + 2) + 's';
+            document.body.appendChild(emoji);
+            
+            setTimeout(() => { emoji.remove(); }, 4000);
+        }
+
+        // Keep some background magic going
+        setInterval(createEmoji, 1000);
+    </script>
+</body>
+</html>
